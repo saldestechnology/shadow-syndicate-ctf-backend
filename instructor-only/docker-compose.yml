@@ -1,0 +1,81 @@
+version: '3.8'
+
+# Shadow Syndicate CTF - Operation Darknet Takedown
+# Run with: docker-compose up -d
+# Stop with: docker-compose down
+
+services:
+  # ═══════════════════════════════════════════════════════════════════════════
+  # TEAM ALPHA - SMTP Challenge (The Coordinator)
+  # Port 2525 (SMTP), Port 1100 (POP3)
+  # ═══════════════════════════════════════════════════════════════════════════
+  alpha-mail:
+    build: ./team-alpha
+    container_name: shadow-alpha-mail
+    ports:
+      - "2525:2525"
+      - "1100:1100"
+    networks:
+      - shadow-net
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # TEAM BRAVO - FTP Challenge (The Smuggler)
+  # Port 2121 (FTP)
+  # ═══════════════════════════════════════════════════════════════════════════
+  bravo-ftp:
+    build: ./team-bravo
+    container_name: shadow-bravo-ftp
+    ports:
+      - "2121:2121"
+      - "21000-21010:21000-21010"
+    networks:
+      - shadow-net
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # TEAM CHARLIE - Telnet Challenge (The Breacher)
+  # Port 2323 (Telnet)
+  # ═══════════════════════════════════════════════════════════════════════════
+  charlie-telnet:
+    build: ./team-charlie
+    container_name: shadow-charlie-telnet
+    ports:
+      - "2323:2323"
+    networks:
+      - shadow-net
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # TEAM DELTA - DNS Challenge (The Ghost)
+  # Port 5353 (DNS)
+  # ═══════════════════════════════════════════════════════════════════════════
+  delta-dns:
+    build: ./team-delta
+    container_name: shadow-delta-dns
+    ports:
+      - "5354:5353/udp"
+      - "5354:5353/tcp"
+    networks:
+      - shadow-net
+    restart: unless-stopped
+
+  # ═══════════════════════════════════════════════════════════════════════════
+  # TEAM ECHO - HTTP Challenge (The Kingpin)
+  # Port 8080 (HTTP)
+  # ═══════════════════════════════════════════════════════════════════════════
+  echo-web:
+    build: ./team-echo
+    container_name: shadow-echo-web
+    ports:
+      - "8080:8080"
+    networks:
+      - shadow-net
+    restart: unless-stopped
+
+networks:
+  shadow-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24

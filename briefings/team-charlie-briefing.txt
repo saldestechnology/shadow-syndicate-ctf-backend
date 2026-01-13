@@ -1,0 +1,281 @@
+
+                     ╔═══════════════════════════════════════════════════════════╗
+                     ║                                                           ║
+                     ║     ███████╗██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗    ██╗   ║
+                     ║     ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔═══██╗██║    ██║   ║
+                     ║     ███████╗███████║███████║██║  ██║██║   ██║██║ █╗ ██║   ║
+                     ║     ╚════██║██╔══██║██╔══██║██║  ██║██║   ██║██║███╗██║   ║
+                     ║     ███████║██║  ██║██║  ██║██████╔╝╚██████╔╝╚███╔███╔╝   ║
+                     ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚══╝╚══╝    ║
+                     ║                                                           ║
+                     ║      ███████╗██╗   ██╗███╗   ██╗██████╗ ██╗ ██████╗       ║
+                     ║      ██╔════╝╚██╗ ██╔╝████╗  ██║██╔══██╗██║██╔════╝       ║
+                     ║      ███████╗ ╚████╔╝ ██╔██╗ ██║██║  ██║██║██║            ║
+                     ║      ╚════██║  ╚██╔╝  ██║╚██╗██║██║  ██║██║██║            ║
+                     ║      ███████║   ██║   ██║ ╚████║██████╔╝██║╚██████╗       ║
+                     ║      ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═════╝ ╚═╝ ╚═════╝       ║
+                     ║                                                           ║
+                     ╚═══════════════════════════════════════════════════════════╝
+
+           ┌─────────────────────────────────────────────────────────────────────┐
+           │     O P E R A T I O N :  D A R K N E T   T A K E D O W N            │
+           │                                                                     │
+           │            [ C L A S S I F I E D   B R I E F I N G ]                │
+           │                                                                     │
+           │                   >>> TEAM CHARLIE <<<                              │
+           │                    "THE BACKDOOR"                                   │
+           │                                                                     │
+           │              CLEARANCE LEVEL: EYES ONLY                             │
+           └─────────────────────────────────────────────────────────────────────┘
+
+                              >> CYBER CRIME TASK FORCE <<
+                                   JOINT OPERATIONS
+                                    January 2025
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+    0x00 ................................................... Prologue
+    0x01 ................................................... Mission Briefing
+    0x02 ................................................... Intel Package
+    0x03 ................................................... Field Notes
+    0x04 ................................................... The Challenge
+    0x05 ................................................... Flag Submission
+    0x06 ................................................... Greetz
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x00] PROLOGUE
+═══════════════════════════════════════════════════════════════════════════════════
+
+    "I don't break in through the front door.
+     I make sure there's always a way back in."
+                                            - The Breacher (IRC log, 2024)
+
+How do you steal 47 million dollars worth of research?
+
+You don't hack the firewall. You don't brute force the VPN. You find one
+employee with weak credentials on an old system that everyone forgot about.
+
+NexGen Industries had 47 servers with SSH access. 23 with RDP. And one -
+just one - ancient development box running Telnet on a non-standard port.
+It was supposed to be decommissioned in 2019. It wasn't.
+
+The Shadow Syndicate found it. And they used it.
+
+Our network sensors picked up suspicious Telnet traffic three weeks before
+the breach was discovered. At the time, it looked like noise - legacy system,
+internal traffic, nothing to see here.
+
+We were wrong.
+
+That Telnet session was the syndicate's persistent backdoor. Someone logged
+in twice a week, checked their access, and waited. When the time came to
+strike, they already had a foothold.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x01] MISSION BRIEFING
+═══════════════════════════════════════════════════════════════════════════════════
+
+TARGET DESIGNATION: "The Breacher"
+REAL NAME: Unknown (suspected native English speaker, American time zones)
+ROLE: Initial access and persistent backdoor maintenance
+
+The Breacher is the Shadow Syndicate's intrusion specialist. They don't do
+the flashy zero-day exploits - they find the forgotten systems, the default
+passwords, the misconfigurations that every network has if you look hard
+enough.
+
+Your captured Telnet traffic shows a complete backdoor session. Within this
+capture, you'll find:
+
+    [*] Authentication credentials (username and password)
+    [*] Commands executed on the compromised system
+    [*] Evidence of what The Breacher was looking for
+    [*] Hints about the broader syndicate operation
+
+OBJECTIVE:
+    1. Analyze the captured Telnet traffic
+    2. Extract the login credentials
+    3. Identify the commands executed during the session
+    4. Access the live Telnet server (Docker) and replicate the session
+    5. Retrieve the hidden intel and identify The Breacher
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x02] INTEL PACKAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+YOUR EVIDENCE FILES:
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│  telnet-backdoor.pcap  - Captured Telnet session from NexGen internal network  │
+│                          Contains: full session transcript, keystrokes,        │
+│                          command output                                        │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+WHAT TO LOOK FOR:
+
+Telnet is the grandfather of remote access - and it shows everything. Unlike
+SSH (which encrypts all traffic), Telnet transmits every keystroke and every
+response in cleartext. In your capture:
+
+    Login banner            - System identification (OS, hostname)
+    Username/Password       - Sent character by character (!)
+    Commands                - Everything typed after login
+    Command output          - Everything the server returned
+
+OPERATIONAL CONTEXT:
+
+From prior intelligence, we know:
+
+    - The Breacher was given access by The Coordinator
+    - They checked in regularly to maintain persistence
+    - The compromised system had access to internal network shares
+    - One specific command reveals where The Smuggler should look for data
+
+The Breacher is methodical. Understanding their habits and procedures
+may help you gain the same level of access they achieved.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x03] FIELD NOTES - TELNET ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════════
+
+WIRESHARK QUICK REFERENCE:
+
+    Display filter for Telnet:
+    ┌────────────────────────────────────────┐
+    │  telnet                                │
+    └────────────────────────────────────────┘
+
+    The BEST way to analyze Telnet - Follow TCP Stream:
+    ┌────────────────────────────────────────┐
+    │  Right-click any Telnet packet         │
+    │  → Follow → TCP Stream                 │
+    └────────────────────────────────────────┘
+
+    This shows the entire session as a readable conversation!
+
+UNDERSTANDING TELNET TRAFFIC:
+
+Telnet sends data character by character. You'll see:
+
+    - Client packets (red in TCP stream) - keystrokes from attacker
+    - Server packets (blue in TCP stream) - responses and prompts
+
+Watch for the login sequence:
+    Server: "login: "
+    Client: u...s...e...r...n...a...m...e...[Enter]
+    Server: "Password: "
+    Client: p...a...s...s...w...o...r...d...[Enter]
+
+TELNET PECULIARITIES:
+
+1. Characters may appear one at a time - reconstruct them
+2. Watch for [0x0d 0x0a] (Carriage Return + Line Feed) = Enter key
+3. Backspaces [0x7f or 0x08] mean the user made a typo - follow carefully
+4. Some characters are Telnet control sequences (IAC = 0xFF) - ignore these
+
+PRO TIP: The TCP Stream view in Wireshark already does most of this work
+for you. Use it.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x04] THE CHALLENGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Once you've extracted the credentials and studied The Breacher's session,
+it's time to go live.
+
+A replica of the compromised NexGen system is running in Docker:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  Host: localhost                                                        │
+    │  Port: 2323 (Telnet)                                                    │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+YOUR MISSION:
+
+    1. Connect to the Telnet server using the extracted credentials
+    2. Understand what The Breacher did and why
+    3. The system only reveals classified intel to those who follow proper procedure
+    4. The file contains:
+       - Your FLAG (password fragment)
+       - Intel on The Breacher's true identity
+
+CONNECTING TO TELNET:
+
+    ┌────────────────────────────────────────┐
+    │  telnet localhost 2323                 │
+    │                                        │
+    │  login: <username from pcap>           │
+    │  Password: <password from pcap>        │
+    │                                        │
+    │  $ <replay the commands here>          │
+    └────────────────────────────────────────┘
+
+    Or use netcat:
+    ┌────────────────────────────────────────┐
+    │  nc localhost 2323                     │
+    └────────────────────────────────────────┘
+
+CRITICAL: The system has a security mechanism. If you run commands in the
+wrong order, or skip a step, the flag won't appear. You must replicate
+The Breacher's exact methodology.
+
+The flag is hidden in a location that only appears after running the correct
+command sequence. Pay close attention to what The Breacher did in the PCAP.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x05] FLAG SUBMISSION
+═══════════════════════════════════════════════════════════════════════════════════
+
+When you find the flag, you'll receive:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  FLAG FORMAT: SHADOW{XXXXX}                                             │
+    │                                                                         │
+    │  This is PASSWORD FRAGMENT #3 of 5                                      │
+    │  All five teams must combine their fragments to unlock the final flag   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+You will also discover intelligence about The Breacher's real identity.
+Record this - you'll need it for the final debrief.
+
+DOCUMENT YOUR FINDINGS:
+    [ ] Password fragment: _______________
+    [ ] The Breacher's real name: _______________
+    [ ] Commands used to maintain backdoor access: _______________
+    [ ] What systems/data was The Breacher targeting: _______________
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x06] GREETZ
+═══════════════════════════════════════════════════════════════════════════════════
+
+     Sh0utz g0 0ut t0:
+
+        Everyone who still uses Telnet in production (you know who you are)
+        The legacy systems that refuse to die
+        Admins who think "it's on the internal network" = security
+
+     "The quieter you become, the more you can hear."
+                                                    - Ram Dass (and every pentester)
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+          ██████╗ ███████╗██████╗ ███████╗██╗███████╗████████╗███████╗███╗   ██╗ ██████╗███████╗
+          ██╔══██╗██╔════╝██╔══██╗██╔════╝██║██╔════╝╚══██╔══╝██╔════╝████╗  ██║██╔════╝██╔════╝
+          ██████╔╝█████╗  ██████╔╝███████╗██║███████╗   ██║   █████╗  ██╔██╗ ██║██║     █████╗
+          ██╔═══╝ ██╔══╝  ██╔══██╗╚════██║██║╚════██║   ██║   ██╔══╝  ██║╚██╗██║██║     ██╔══╝
+          ██║     ███████╗██║  ██║███████║██║███████║   ██║   ███████╗██║ ╚████║╚██████╗███████╗
+          ╚═╝     ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚══════╝   ╚═╝   ╚══════╝╚═╝  ╚═══╝ ╚═════╝╚══════╝
+
+                                   █████╗  ██████╗ ██████╗███████╗███████╗███████╗
+                                  ██╔══██╗██╔════╝██╔════╝██╔════╝██╔════╝██╔════╝
+                                  ███████║██║     ██║     █████╗  ███████╗███████╗
+                                  ██╔══██║██║     ██║     ██╔══╝  ╚════██║╚════██║
+                                  ██║  ██║╚██████╗╚██████╗███████╗███████║███████║
+                                  ╚═╝  ╚═╝ ╚═════╝ ╚═════╝╚══════╝╚══════╝╚══════╝
+
+                              [ END OF BRIEFING ]
+
+                 >> "The best backdoor is the one that was always there" <<
+
+═══════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,110 @@
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+  ████████╗██╗  ██╗███████╗    ███████╗██╗███╗   ██╗ █████╗ ██╗
+  ╚══██╔══╝██║  ██║██╔════╝    ██╔════╝██║████╗  ██║██╔══██╗██║
+     ██║   ███████║█████╗      █████╗  ██║██╔██╗ ██║███████║██║
+     ██║   ██╔══██║██╔══╝      ██╔══╝  ██║██║╚██╗██║██╔══██║██║
+     ██║   ██║  ██║███████╗    ██║     ██║██║ ╚████║██║  ██║███████╗
+     ╚═╝   ╚═╝  ╚═╝╚══════╝    ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝
+
+  ██████╗ ███████╗██████╗ ██████╗ ██╗███████╗███████╗
+  ██╔══██╗██╔════╝██╔══██╗██╔══██╗██║██╔════╝██╔════╝
+  ██║  ██║█████╗  ██████╔╝██████╔╝██║█████╗  █████╗
+  ██║  ██║██╔══╝  ██╔══██╗██╔══██╗██║██╔══╝  ██╔══╝
+  ██████╔╝███████╗██████╔╝██║  ██║██║███████╗██║
+  ╚═════╝ ╚══════╝╚═════╝ ╚═╝  ╚═╝╚═╝╚══════╝╚═╝
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+                    OPERATION DARKNET TAKEDOWN - FINAL DEBRIEF
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+Congratulations, investigators. You have successfully infiltrated all five
+communication channels of the Shadow Syndicate.
+
+Now it's time to combine your intelligence.
+
+───────────────────────────────────────────────────────────────────────────────────
+                           PASSWORD FRAGMENTS
+───────────────────────────────────────────────────────────────────────────────────
+
+Each team discovered one fragment of the master password. Combine them in order:
+
+    Team ALPHA found:   SHADOW{_____}
+    Team BRAVO found:   SHADOW{_____}
+    Team CHARLIE found: SHADOW{_____}
+    Team DELTA found:   SHADOW{_____}
+    Team ECHO found:    SHADOW{_____}
+
+The fragments spell out a single key when combined (remove the SHADOW{} wrapper):
+
+    MASTER KEY: _____ + _____ + _____ + _____ + _____
+
+───────────────────────────────────────────────────────────────────────────────────
+                           SYNDICATE MEMBERS
+───────────────────────────────────────────────────────────────────────────────────
+
+Each team identified one syndicate member. Fill in the intelligence board:
+
+┌───────────────────┬────────────────────┬───────────────────────────────────────┐
+│ CODENAME          │ REAL NAME          │ DISCOVERED BY                         │
+├───────────────────┼────────────────────┼───────────────────────────────────────┤
+│ The Coordinator   │ __________________ │ Team ALPHA                            │
+│ The Smuggler      │ __________________ │ Team BRAVO                            │
+│ The Breacher      │ __________________ │ Team CHARLIE                          │
+│ The Ghost         │ __________________ │ Team DELTA                            │
+│ The Kingpin       │ __________________ │ Team ECHO                             │
+└───────────────────┴────────────────────┴───────────────────────────────────────┘
+
+───────────────────────────────────────────────────────────────────────────────────
+                         FINAL CHALLENGE
+───────────────────────────────────────────────────────────────────────────────────
+
+Using the combined master key, decrypt the following message:
+
+    ╔═════════════════════════════════════════════════════════════════════════╗
+    ║  ENCRYPTED INTERCEPT                                                    ║
+    ║                                                                         ║
+    ║  The Shadow Syndicate's next target has been identified.               ║
+    ║  Use the master key to answer these questions:                         ║
+    ║                                                                         ║
+    ║  1. What is the combined master password?                              ║
+    ║     Answer: SH4D0W_____________________________                        ║
+    ║                                                                         ║
+    ║  2. Who is The Kingpin (full name)?                                    ║
+    ║     Answer: _________________________________                           ║
+    ║                                                                         ║
+    ║  3. What company was targeted in the operation?                        ║
+    ║     Answer: _________________________________                           ║
+    ║                                                                         ║
+    ║  4. How much was the stolen data worth (in millions)?                  ║
+    ║     Answer: $_________________________________                          ║
+    ║                                                                         ║
+    ╚═════════════════════════════════════════════════════════════════════════╝
+
+───────────────────────────────────────────────────────────────────────────────────
+                         MISSION COMPLETE
+───────────────────────────────────────────────────────────────────────────────────
+
+If all teams have successfully:
+    [  ] Extracted credentials from their PCAP files
+    [  ] Accessed their assigned Docker challenge
+    [  ] Retrieved their password fragment
+    [  ] Identified their syndicate member
+    [  ] Combined all intelligence
+
+Then the mission is complete!
+
+         ╔═══════════════════════════════════════════════════════════╗
+         ║                                                           ║
+         ║   "In packets we trust, in cleartext we bust."            ║
+         ║                                                           ║
+         ║            - Cyber Crime Task Force                       ║
+         ║                                                           ║
+         ╚═══════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              THE TRUTH IS IN THE PACKETS
+═══════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,245 @@
+
+                     ╔═══════════════════════════════════════════════════════════╗
+                     ║                                                           ║
+                     ║     ███████╗██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗    ██╗   ║
+                     ║     ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔═══██╗██║    ██║   ║
+                     ║     ███████╗███████║███████║██║  ██║██║   ██║██║ █╗ ██║   ║
+                     ║     ╚════██║██╔══██║██╔══██║██║  ██║██║   ██║██║███╗██║   ║
+                     ║     ███████║██║  ██║██║  ██║██████╔╝╚██████╔╝╚███╔███╔╝   ║
+                     ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚══╝╚══╝    ║
+                     ║                                                           ║
+                     ║      ███████╗██╗   ██╗███╗   ██╗██████╗ ██╗ ██████╗       ║
+                     ║      ██╔════╝╚██╗ ██╔╝████╗  ██║██╔══██╗██║██╔════╝       ║
+                     ║      ███████╗ ╚████╔╝ ██╔██╗ ██║██║  ██║██║██║            ║
+                     ║      ╚════██║  ╚██╔╝  ██║╚██╗██║██║  ██║██║██║            ║
+                     ║      ███████║   ██║   ██║ ╚████║██████╔╝██║╚██████╗       ║
+                     ║      ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═════╝ ╚═╝ ╚═════╝       ║
+                     ║                                                           ║
+                     ╚═══════════════════════════════════════════════════════════╝
+
+           ┌─────────────────────────────────────────────────────────────────────┐
+           │     O P E R A T I O N :  D A R K N E T   T A K E D O W N            │
+           │                                                                     │
+           │            [ C L A S S I F I E D   B R I E F I N G ]                │
+           │                                                                     │
+           │                    >>> TEAM ALPHA <<<                               │
+           │                    "THE MAIL ROOM"                                  │
+           │                                                                     │
+           │              CLEARANCE LEVEL: EYES ONLY                             │
+           └─────────────────────────────────────────────────────────────────────┘
+
+                              >> CYBER CRIME TASK FORCE <<
+                                   JOINT OPERATIONS
+                                    January 2025
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+    0x00 ................................................... Prologue
+    0x01 ................................................... Mission Briefing
+    0x02 ................................................... Intel Package
+    0x03 ................................................... Field Notes
+    0x04 ................................................... The Challenge
+    0x05 ................................................... Flag Submission
+    0x06 ................................................... Greetz
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x00] PROLOGUE
+═══════════════════════════════════════════════════════════════════════════════════
+
+    "In the shadows of the net, they thought they were ghosts.
+     They were wrong."
+                                            - Anonymous Task Force Agent
+
+Six months ago, NexGen Industries reported a massive data breach. Their
+proprietary AI research - worth an estimated $47 million - vanished without
+a trace. No alarms. No logs. Nothing.
+
+But we've been watching. Listening. Waiting.
+
+The perpetrators call themselves the SHADOW SYNDICATE - a sophisticated
+cyber crime ring operating across five continents. They communicate through
+layers of obfuscation: encrypted emails, covert channels, dead drops.
+
+Until now.
+
+Three days ago, our honeypot caught a break. A misconfigured relay exposed
+their SMTP traffic. Raw. Unencrypted. Beautiful.
+
+We've assembled five teams. Each will analyze a different communication
+channel. You are TEAM ALPHA.
+
+Your mission: infiltrate their mail server.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x01] MISSION BRIEFING
+═══════════════════════════════════════════════════════════════════════════════════
+
+TARGET DESIGNATION: "The Coordinator"
+REAL NAME: Unknown (suspected Eastern European origin)
+ROLE: Orchestrates syndicate operations via email
+
+The Coordinator is the glue that holds the Shadow Syndicate together. Every
+operation, every move, every target - it all flows through their inbox.
+
+Your captured SMTP traffic contains communications between syndicate members.
+Within these emails, you'll find:
+
+    [*] References to other syndicate members and their roles
+    [*] Operational codenames and procedures
+    [*] Authentication credentials for their mail server
+    [*] Clues to The Coordinator's true identity
+
+OBJECTIVE:
+    1. Analyze the captured SMTP traffic
+    2. Extract the mail server credentials
+    3. Access the live mail server (Docker)
+    4. Retrieve the classified intel
+    5. Identify The Coordinator
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x02] INTEL PACKAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+YOUR EVIDENCE FILES:
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│  smtp-capture.pcap     - Intercepted SMTP traffic from syndicate relay          │
+│                          Contains: login sequences, email content               │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+WHAT TO LOOK FOR:
+
+The SMTP protocol transmits everything in cleartext (yes, even in 2025, some
+criminals are that careless). In your capture, you should find:
+
+    AUTH LOGIN sequences   - Base64 encoded credentials (decode them!)
+    MAIL FROM / RCPT TO    - Sender and recipient addresses
+    DATA sections          - The actual email content
+
+WHAT YOU'RE LOOKING FOR:
+
+The Coordinator's emails will reveal connections to other syndicate members.
+These communications contain operational details and references to their
+internal network. Pay close attention to email headers and content - the
+intelligence you extract will help piece together the syndicate's structure.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x03] FIELD NOTES - SMTP ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════════
+
+WIRESHARK QUICK REFERENCE:
+
+    Display filter for SMTP:
+    ┌────────────────────────────────────────┐
+    │  smtp                                  │
+    └────────────────────────────────────────┘
+
+    Follow the conversation:
+    ┌────────────────────────────────────────┐
+    │  Right-click packet > Follow > TCP     │
+    └────────────────────────────────────────┘
+
+SMTP AUTHENTICATION - HOW IT WORKS:
+
+    Client: AUTH LOGIN
+    Server: 334 VXNlcm5hbWU6           (Base64 for "Username:")
+    Client: [Base64 encoded username]
+    Server: 334 UGFzc3dvcmQ6           (Base64 for "Password:")
+    Client: [Base64 encoded password]
+    Server: 235 Authentication successful
+
+DECODING BASE64:
+
+    Linux/Mac terminal:
+    ┌────────────────────────────────────────┐
+    │  echo "dGVzdA==" | base64 -d           │
+    └────────────────────────────────────────┘
+
+    Or use CyberChef: https://gchq.github.io/CyberChef/
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x04] THE CHALLENGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Once you've extracted the credentials from the PCAP, it's time to go live.
+
+A replica of the syndicate's mail server is running in Docker:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  Host: localhost                                                        │
+    │  Port: 2525 (SMTP)                                                      │
+    │  Port: 1100 (POP3 - for reading mail)                                   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+YOUR MISSION:
+
+    1. Connect to the POP3 server using the extracted credentials
+    2. Retrieve the messages in the inbox
+    3. One message contains:
+       - Your FLAG (password fragment)
+       - Intel on The Coordinator's true identity
+
+CONNECTING TO POP3:
+
+    ┌────────────────────────────────────────┐
+    │  nc localhost 1100                     │
+    │  USER <username>                       │
+    │  PASS <password>                       │
+    │  LIST                                  │
+    │  RETR 1                                │
+    └────────────────────────────────────────┘
+
+    Or use telnet: telnet localhost 1100
+
+The inbox contains messages between syndicate members. Read carefully -
+the intelligence you gather will help other teams with their missions.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x05] FLAG SUBMISSION
+═══════════════════════════════════════════════════════════════════════════════════
+
+When you find the flag, you'll receive:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  FLAG FORMAT: SHADOW{XXXXX}                                             │
+    │                                                                         │
+    │  This is PASSWORD FRAGMENT #1 of 5                                      │
+    │  All five teams must combine their fragments to unlock the final flag   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+You will also discover intelligence about The Coordinator's real identity.
+Record this - you'll need it for the final debrief.
+
+DOCUMENT YOUR FINDINGS:
+    [ ] Password fragment: _______________
+    [ ] The Coordinator's real name: _______________
+    [ ] Any references to other syndicate members: _______________
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x06] GREETZ
+═══════════════════════════════════════════════════════════════════════════════════
+
+     Sh0utz g0 0ut t0:
+
+        The OG packet sniffers who came before us
+        Phrack staff for keeping the spirit alive
+        Anyone who still thinks cleartext auth is acceptable in 2025 (thx 4 job security)
+
+     "The net treats censorship as damage and routes around it."
+                                                    - John Gilmore
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+          ██████╗ ██████╗  ██████╗ ██████╗     ██╗     ██╗   ██╗ ██████╗██╗  ██╗
+         ██╔════╝ ██╔═══██╗██╔═══██╗██╔══██╗    ██║     ██║   ██║██╔════╝██║ ██╔╝
+         ██║  ███╗██║   ██║██║   ██║██║  ██║    ██║     ██║   ██║██║     █████╔╝
+         ██║   ██║██║   ██║██║   ██║██║  ██║    ██║     ██║   ██║██║     ██╔═██╗
+         ╚██████╔╝╚██████╔╝╚██████╔╝██████╔╝    ███████╗╚██████╔╝╚██████╗██║  ██╗
+          ╚═════╝  ╚═════╝  ╚═════╝ ╚═════╝     ╚══════╝ ╚═════╝  ╚═════╝╚═╝  ╚═╝
+
+                              [ END OF BRIEFING ]
+
+                 >> "In packets we trust, in cleartext we bust" <<
+
+═══════════════════════════════════════════════════════════════════════════════════

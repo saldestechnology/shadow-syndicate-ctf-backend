@@ -1,0 +1,323 @@
+
+                     ╔═══════════════════════════════════════════════════════════╗
+                     ║                                                           ║
+                     ║     ███████╗██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗    ██╗   ║
+                     ║     ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔═══██╗██║    ██║   ║
+                     ║     ███████╗███████║███████║██║  ██║██║   ██║██║ █╗ ██║   ║
+                     ║     ╚════██║██╔══██║██╔══██║██║  ██║██║   ██║██║███╗██║   ║
+                     ║     ███████║██║  ██║██║  ██║██████╔╝╚██████╔╝╚███╔███╔╝   ║
+                     ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚══╝╚══╝    ║
+                     ║                                                           ║
+                     ║      ███████╗██╗   ██╗███╗   ██╗██████╗ ██╗ ██████╗       ║
+                     ║      ██╔════╝╚██╗ ██╔╝████╗  ██║██╔══██╗██║██╔════╝       ║
+                     ║      ███████╗ ╚████╔╝ ██╔██╗ ██║██║  ██║██║██║            ║
+                     ║      ╚════██║  ╚██╔╝  ██║╚██╗██║██║  ██║██║██║            ║
+                     ║      ███████║   ██║   ██║ ╚████║██████╔╝██║╚██████╗       ║
+                     ║      ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═════╝ ╚═╝ ╚═════╝       ║
+                     ║                                                           ║
+                     ╚═══════════════════════════════════════════════════════════╝
+
+           ┌─────────────────────────────────────────────────────────────────────┐
+           │     O P E R A T I O N :  D A R K N E T   T A K E D O W N            │
+           │                                                                     │
+           │            [ C L A S S I F I E D   B R I E F I N G ]                │
+           │                                                                     │
+           │                    >>> TEAM ECHO <<<                                │
+           │                   "THE STOREFRONT"                                  │
+           │                                                                     │
+           │              CLEARANCE LEVEL: EYES ONLY                             │
+           └─────────────────────────────────────────────────────────────────────┘
+
+                              >> CYBER CRIME TASK FORCE <<
+                                   JOINT OPERATIONS
+                                    January 2025
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+    0x00 ................................................... Prologue
+    0x01 ................................................... Mission Briefing
+    0x02 ................................................... Intel Package
+    0x03 ................................................... Field Notes
+    0x04 ................................................... The Challenge
+    0x05 ................................................... Flag Submission
+    0x06 ................................................... Greetz
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x00] PROLOGUE
+═══════════════════════════════════════════════════════════════════════════════════
+
+    "The best place to hide is in plain sight.
+     A login page is just a door. Know the password, walk right in."
+                                            - The Kingpin
+
+Behind every criminal operation, there's someone pulling the strings.
+
+The Shadow Syndicate didn't organize itself. Someone built it. Someone
+recruited the talent, assigned the roles, and orchestrated the entire
+NexGen operation from the shadows. Someone with the resources to set up
+infrastructure across multiple countries and the connections to find buyers
+for stolen research worth tens of millions.
+
+We call them "The Kingpin."
+
+They don't use email like The Coordinator. They don't touch the stolen data
+like The Smuggler. They certainly don't get their hands dirty with backdoors
+like The Breacher. The Kingpin operates through a single interface: a
+web portal.
+
+It looks like a standard corporate intranet. Generic login page. Boring
+design. The kind of site you'd scroll past without a second thought.
+
+But behind that login form is the command center for the entire syndicate.
+Operation assignments. Payment records. Member communications. Everything.
+
+And last week, someone forgot to use HTTPS.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x01] MISSION BRIEFING
+═══════════════════════════════════════════════════════════════════════════════════
+
+TARGET DESIGNATION: "The Kingpin"
+REAL NAME: Unknown (suspected Western European, significant financial resources)
+ROLE: Syndicate leader and operational command
+
+The Kingpin is the mastermind behind the Shadow Syndicate. They control
+everything through a web-based command portal. Unlike the other members,
+The Kingpin never uses cleartext protocols - except this one time.
+
+Your captured HTTP traffic contains a login session to the syndicate's
+command portal. Within this capture, you'll find:
+
+    [*] The portal URL and structure
+    [*] Login credentials submitted via POST request
+    [*] Session cookies and authentication tokens
+    [*] Hints about syndicate operations and members
+
+OBJECTIVE:
+    1. Analyze the captured HTTP traffic
+    2. Extract login credentials from POST request data
+    3. Access the live web portal (Docker)
+    4. Navigate to the classified section
+    5. Retrieve the intel and identify The Kingpin
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x02] INTEL PACKAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+YOUR EVIDENCE FILES:
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│  http-portal.pcap      - Captured HTTP session to syndicate command portal     │
+│                          Contains: login POST request, session establishment,  │
+│                          portal navigation                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+WHAT TO LOOK FOR:
+
+HTTP traffic reveals everything about web interactions. In your capture:
+
+    GET requests          - Pages visited, resources loaded
+    POST requests         - Form submissions (including logins!)
+    Request headers       - User-Agent, Cookies, Referer
+    Response headers      - Set-Cookie, Server info
+    Response body         - HTML content, JSON data
+
+LOGIN FORMS AND POST DATA:
+
+When a user submits a login form, the browser sends a POST request:
+
+    POST /login HTTP/1.1
+    Host: portal.shadowsyndicate.net
+    Content-Type: application/x-www-form-urlencoded
+
+    username=admin&password=secretpassword
+
+That's it. Plain text. In the packet capture. Waiting to be found.
+
+OPERATIONAL CONTEXT:
+
+From other teams' intelligence, we know:
+
+    - The Kingpin uses this portal to issue orders to all members
+    - There's a "classified" section containing syndicate operational files
+    - The Kingpin is paranoid - the portal has a hidden admin panel
+    - Login credentials follow a specific pattern (username = role-based)
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x03] FIELD NOTES - HTTP ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════════
+
+WIRESHARK QUICK REFERENCE:
+
+    Display filter for HTTP:
+    ┌────────────────────────────────────────┐
+    │  http                                  │
+    └────────────────────────────────────────┘
+
+    Show only HTTP requests:
+    ┌────────────────────────────────────────┐
+    │  http.request                          │
+    └────────────────────────────────────────┘
+
+    Show only POST requests (likely logins):
+    ┌────────────────────────────────────────┐
+    │  http.request.method == "POST"         │
+    └────────────────────────────────────────┘
+
+    Filter by URL path:
+    ┌────────────────────────────────────────┐
+    │  http.request.uri contains "login"     │
+    └────────────────────────────────────────┘
+
+FINDING CREDENTIALS IN POST DATA:
+
+Method 1 - Packet Details:
+    1. Filter for POST requests
+    2. Click on the POST packet
+    3. Expand "HTML Form URL Encoded" in packet details
+    4. Credentials are right there!
+
+Method 2 - Follow HTTP Stream:
+    1. Right-click any HTTP packet
+    2. Follow → HTTP Stream
+    3. Look for the POST request body
+    4. Find username=xxx&password=yyy
+
+Method 3 - Export HTTP Objects:
+    1. File → Export Objects → HTTP
+    2. Browse submitted forms and responses
+
+IMPORTANT HTTP CONCEPTS:
+
+    Cookies - Session identifiers (copy these to maintain a session)
+    Referer - Where the request came from
+    User-Agent - Browser/client identification
+    Set-Cookie - Server giving you a session token
+
+PRO TIP: After login, the server might redirect to a dashboard. Follow the
+full HTTP stream to see where you end up after successful authentication.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x04] THE CHALLENGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Once you've extracted the credentials from the PCAP, it's time to go live.
+
+A replica of the syndicate's command portal is running in Docker:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  URL: http://localhost:8080                                             │
+    │                                                                         │
+    │  This is the Shadow Syndicate's command portal                          │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+YOUR MISSION:
+
+    1. Open the portal in your web browser
+    2. Log in using the extracted credentials
+    3. Navigate to the classified section
+    4. Find the intel file containing:
+       - Your FLAG (password fragment)
+       - Intel on The Kingpin's true identity
+
+ACCESSING THE PORTAL:
+
+    Web Browser:
+    ┌────────────────────────────────────────┐
+    │  http://localhost:8080                 │
+    └────────────────────────────────────────┘
+
+    Or via command line (curl):
+    ┌────────────────────────────────────────┐
+    │  # First, get the login page           │
+    │  curl http://localhost:8080/login      │
+    │                                        │
+    │  # Then submit credentials             │
+    │  curl -X POST http://localhost:8080/   │
+    │       login -d "username=xxx&          │
+    │       password=yyy" -c cookies.txt     │
+    │                                        │
+    │  # Access protected pages              │
+    │  curl http://localhost:8080/           │
+    │       classified -b cookies.txt        │
+    └────────────────────────────────────────┘
+
+EXPLORATION HINTS:
+
+The portal has multiple sections:
+    /               - Landing page
+    /login          - Authentication
+    /dashboard      - Main interface after login
+    /classified     - Restricted area (your target)
+    /admin          - Hidden admin panel (bonus find)
+
+Don't just grab the flag - explore the portal! The Kingpin's identity and
+connections to other syndicate members are documented in the classified
+section. Your intel will help other teams confirm their findings.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x05] FLAG SUBMISSION
+═══════════════════════════════════════════════════════════════════════════════════
+
+When you find the flag, you'll receive:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  FLAG FORMAT: SHADOW{XXXXX}                                             │
+    │                                                                         │
+    │  This is PASSWORD FRAGMENT #5 of 5 - THE FINAL PIECE                    │
+    │  All five teams must combine their fragments to unlock the final flag   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+You will also discover intelligence about The Kingpin's true identity.
+Record this - you'll need it for the final debrief.
+
+DOCUMENT YOUR FINDINGS:
+    [ ] Password fragment: _______________
+    [ ] The Kingpin's real name: _______________
+    [ ] Syndicate organizational structure: _______________
+    [ ] Evidence of criminal operations: _______________
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x06] GREETZ
+═══════════════════════════════════════════════════════════════════════════════════
+
+     Sh0utz g0 0ut t0:
+
+        Tim Berners-Lee for inventing this beautiful mess
+        Every developer who puts credentials in cleartext forms
+        OWASP for trying to save us from ourselves
+
+     "On the Internet, nobody knows you're a dog.
+      But they can probably see your password."
+                                                    - Modified Peter Steiner
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+        ████████╗██╗  ██╗███████╗    ███████╗██╗███╗   ██╗ █████╗ ██╗
+        ╚══██╔══╝██║  ██║██╔════╝    ██╔════╝██║████╗  ██║██╔══██╗██║
+           ██║   ███████║█████╗      █████╗  ██║██╔██╗ ██║███████║██║
+           ██║   ██╔══██║██╔══╝      ██╔══╝  ██║██║╚██╗██║██╔══██║██║
+           ██║   ██║  ██║███████╗    ██║     ██║██║ ╚████║██║  ██║███████╗
+           ╚═╝   ╚═╝  ╚═╝╚══════╝    ╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝╚══════╝
+
+                     ██████╗ ██╗███████╗ ██████╗███████╗
+                     ██╔══██╗██║██╔════╝██╔════╝██╔════╝
+                     ██████╔╝██║█████╗  ██║     █████╗
+                     ██╔═══╝ ██║██╔══╝  ██║     ██╔══╝
+                     ██║     ██║███████╗╚██████╗███████╗
+                     ╚═╝     ╚═╝╚══════╝ ╚═════╝╚══════╝
+
+                              [ END OF BRIEFING ]
+
+        >> "Welcome to the web. Please leave your privacy at the door." <<
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+                    ╔═════════════════════════════════════════╗
+                    ║                                         ║
+                    ║    "THE TRUTH IS IN THE PACKETS"        ║
+                    ║                                         ║
+                    ║    - Shadow Syndicate Task Force -      ║
+                    ║                                         ║
+                    ╚═════════════════════════════════════════╝

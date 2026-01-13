@@ -1,0 +1,316 @@
+
+                     ╔═══════════════════════════════════════════════════════════╗
+                     ║                                                           ║
+                     ║     ███████╗██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗    ██╗   ║
+                     ║     ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔═══██╗██║    ██║   ║
+                     ║     ███████╗███████║███████║██║  ██║██║   ██║██║ █╗ ██║   ║
+                     ║     ╚════██║██╔══██║██╔══██║██║  ██║██║   ██║██║███╗██║   ║
+                     ║     ███████║██║  ██║██║  ██║██████╔╝╚██████╔╝╚███╔███╔╝   ║
+                     ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚══╝╚══╝    ║
+                     ║                                                           ║
+                     ║      ███████╗██╗   ██╗███╗   ██╗██████╗ ██╗ ██████╗       ║
+                     ║      ██╔════╝╚██╗ ██╔╝████╗  ██║██╔══██╗██║██╔════╝       ║
+                     ║      ███████╗ ╚████╔╝ ██╔██╗ ██║██║  ██║██║██║            ║
+                     ║      ╚════██║  ╚██╔╝  ██║╚██╗██║██║  ██║██║██║            ║
+                     ║      ███████║   ██║   ██║ ╚████║██████╔╝██║╚██████╗       ║
+                     ║      ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═════╝ ╚═╝ ╚═════╝       ║
+                     ║                                                           ║
+                     ╚═══════════════════════════════════════════════════════════╝
+
+           ┌─────────────────────────────────────────────────────────────────────┐
+           │     O P E R A T I O N :  D A R K N E T   T A K E D O W N            │
+           │                                                                     │
+           │            [ C L A S S I F I E D   B R I E F I N G ]                │
+           │                                                                     │
+           │                    >>> TEAM DELTA <<<                               │
+           │                     "THE TUNNEL"                                    │
+           │                                                                     │
+           │              CLEARANCE LEVEL: EYES ONLY                             │
+           └─────────────────────────────────────────────────────────────────────┘
+
+                              >> CYBER CRIME TASK FORCE <<
+                                   JOINT OPERATIONS
+                                    January 2025
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+    0x00 ................................................... Prologue
+    0x01 ................................................... Mission Briefing
+    0x02 ................................................... Intel Package
+    0x03 ................................................... Field Notes
+    0x04 ................................................... The Challenge
+    0x05 ................................................... Flag Submission
+    0x06 ................................................... Greetz
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x00] PROLOGUE
+═══════════════════════════════════════════════════════════════════════════════════
+
+    "Every firewall allows DNS through.
+     Every. Single. One."
+                                            - The Ghost
+
+Port 53. The universal backdoor.
+
+When the Shadow Syndicate needed a communication channel that couldn't be
+blocked, they didn't tunnel through HTTPS or hide in ICMP. They went straight
+through the one protocol that every network MUST allow: DNS.
+
+Think about it. Block DNS, and nothing works. No websites. No email. No
+cloud services. Nothing. So every corporate firewall, every IDS, every proxy
+- they all let DNS through without a second thought.
+
+The syndicate exploited this blind spot. They set up authoritative DNS
+servers for domains they control. Then they encoded their communications
+in DNS queries and responses. To any automated system, it looks like normal
+DNS traffic. Lots of strange subdomains, sure. But nothing overtly malicious.
+
+We call it DNS tunneling. They call it invisible.
+
+One syndicate member specializes in this technique. They designed the entire
+covert channel infrastructure. The others call them "The Ghost" - because
+their communications leave no trace in standard logs.
+
+Until now.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x01] MISSION BRIEFING
+═══════════════════════════════════════════════════════════════════════════════════
+
+TARGET DESIGNATION: "The Ghost"
+REAL NAME: Unknown (suspected East Asian origin, highly technical background)
+ROLE: Covert communications and DNS infrastructure
+
+The Ghost is the Shadow Syndicate's communications architect. They built the
+DNS tunneling infrastructure that allows syndicate members to communicate
+even through heavily monitored networks.
+
+Your captured DNS traffic contains hidden messages between syndicate members.
+Within this capture, you'll find:
+
+    [*] Encoded data in DNS query subdomains
+    [*] Hidden responses in TXT records
+    [*] The domain used for covert communications
+    [*] Clues to The Ghost's identity and syndicate operations
+
+OBJECTIVE:
+    1. Analyze the captured DNS traffic
+    2. Identify suspicious DNS queries (hint: look at the subdomains)
+    3. Decode the hidden messages
+    4. Query the live DNS server (Docker) for the secret record
+    5. Retrieve the intel and identify The Ghost
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x02] INTEL PACKAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+YOUR EVIDENCE FILES:
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│  dns-tunnel.pcap       - Captured DNS traffic from NexGen egress point         │
+│                          Contains: normal DNS queries mixed with               │
+│                          covert channel traffic                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+WHAT TO LOOK FOR:
+
+Normal DNS queries look like:
+    www.google.com
+    mail.company.org
+    api.service.io
+
+DNS tunneling queries look unusual:
+    xK3mP9qL2wN.tunnel.example.net
+    Rj8kVnBx4Zy.covert.suspicious.com
+    7a6b5c4d3e2f.data.exfil.org
+
+Notice the pattern? The subdomains look random but may contain encoded
+data. Common encodings include Base64 and hexadecimal - but identifying
+which encoding is used is part of the challenge.
+
+COVERT CHANNEL INDICATORS:
+
+    [*] Unusually long subdomain labels
+    [*] Random-looking strings that are actually encodings
+    [*] High volume of queries to a single domain
+    [*] TXT record queries (often used for responses)
+    [*] Queries for non-existent subdomains (data exfil)
+
+The syndicate uses the domain: shadowtunnel.net (or similar)
+Look for queries to this domain in your capture.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x03] FIELD NOTES - DNS ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════════
+
+WIRESHARK QUICK REFERENCE:
+
+    Display filter for DNS:
+    ┌────────────────────────────────────────┐
+    │  dns                                   │
+    └────────────────────────────────────────┘
+
+    Show only DNS queries:
+    ┌────────────────────────────────────────┐
+    │  dns.flags.response == 0               │
+    └────────────────────────────────────────┘
+
+    Show only DNS responses:
+    ┌────────────────────────────────────────┐
+    │  dns.flags.response == 1               │
+    └────────────────────────────────────────┘
+
+    Filter by domain name (partial match):
+    ┌────────────────────────────────────────┐
+    │  dns.qry.name contains "shadow"        │
+    └────────────────────────────────────────┘
+
+    Show only TXT record queries:
+    ┌────────────────────────────────────────┐
+    │  dns.qry.type == 16                    │
+    └────────────────────────────────────────┘
+
+DNS RECORD TYPES TO KNOW:
+
+    A     (1)  - IPv4 address
+    AAAA  (28) - IPv6 address
+    TXT   (16) - Text records (often used for covert responses)
+    MX    (15) - Mail servers
+    CNAME (5)  - Aliases
+    NS    (2)  - Name servers
+
+DECODING SUBDOMAINS:
+
+Found a suspicious subdomain like "YWdlbnRfZ2hvc3Q="?
+
+    ┌────────────────────────────────────────┐
+    │  echo "YWdlbnRfZ2hvc3Q=" | base64 -d   │
+    └────────────────────────────────────────┘
+
+Or if it looks like hex (48656c6c6f):
+
+    ┌────────────────────────────────────────┐
+    │  echo "48656c6c6f" | xxd -r -p         │
+    └────────────────────────────────────────┘
+
+PRO TIP: The Ghost uses a specific TXT record to store the flag. You'll need
+to find the correct record name in the PCAP, then query it yourself.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x04] THE CHALLENGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Once you've decoded the suspicious queries and identified the secret record
+name, it's time to go live.
+
+A replica of the syndicate's covert DNS server is running in Docker:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  DNS Server: localhost                                                  │
+    │  Port: 5354                                                             │
+    │  Domain: shadowtunnel.net                                               │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+YOUR MISSION:
+
+    1. Analyze the PCAP to find encoded DNS queries
+    2. Decode the subdomain strings to understand what's being communicated
+    3. Identify the specific TXT record containing the flag
+    4. Query the DNS server for that record
+    5. Retrieve your flag and The Ghost's identity
+
+QUERYING THE DNS SERVER:
+
+    Using dig:
+    ┌────────────────────────────────────────┐
+    │  dig @localhost -p 5354 TXT            │
+    │      secret.shadowtunnel.net           │
+    └────────────────────────────────────────┘
+
+    Using nslookup:
+    ┌────────────────────────────────────────┐
+    │  nslookup -port=5354 -type=TXT         │
+    │      secret.shadowtunnel.net localhost │
+    └────────────────────────────────────────┘
+
+    Using host:
+    ┌────────────────────────────────────────┐
+    │  host -p 5354 -t TXT                   │
+    │      secret.shadowtunnel.net localhost │
+    └────────────────────────────────────────┘
+
+NOTE: The examples above are illustrative. The actual record name you need
+to query is hidden in the PCAP traffic. Analyze the suspicious queries
+carefully to extract and decode the target.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x05] FLAG SUBMISSION
+═══════════════════════════════════════════════════════════════════════════════════
+
+When you find the flag, you'll receive:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  FLAG FORMAT: SHADOW{XXXXX}                                             │
+    │                                                                         │
+    │  This is PASSWORD FRAGMENT #4 of 5                                      │
+    │  All five teams must combine their fragments to unlock the final flag   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+You will also discover intelligence about The Ghost's real identity.
+Record this - you'll need it for the final debrief.
+
+DOCUMENT YOUR FINDINGS:
+    [ ] Password fragment: _______________
+    [ ] The Ghost's real name: _______________
+    [ ] Decoded covert messages: _______________
+    [ ] Domain used for tunneling: _______________
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x06] GREETZ
+═══════════════════════════════════════════════════════════════════════════════════
+
+     Sh0utz g0 0ut t0:
+
+        Paul Vixie and all who built BIND
+        The DNS over HTTPS crowd (you're making our job harder)
+        Everyone running Pi-hole at home
+
+     "It's always DNS. Except when it's not. Then it's still probably DNS."
+                                                    - Every sysadmin ever
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+        ██████╗  ██████╗ ██████╗ ████████╗    ███████╗██████╗
+        ██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝    ██╔════╝╚════██╗
+        ██████╔╝██║   ██║██████╔╝   ██║       ███████╗ █████╔╝
+        ██╔═══╝ ██║   ██║██╔══██╗   ██║       ╚════██║ ╚═══██╗
+        ██║     ╚██████╔╝██║  ██║   ██║       ███████║██████╔╝
+        ╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝       ╚══════╝╚═════╝
+
+                    ████████╗██╗  ██╗███████╗
+                    ╚══██╔══╝██║  ██║██╔════╝
+                       ██║   ███████║█████╗
+                       ██║   ██╔══██║██╔══╝
+                       ██║   ██║  ██║███████╗
+                       ╚═╝   ╚═╝  ╚═╝╚══════╝
+
+        ██╗   ██╗███╗   ██╗██╗██╗   ██╗███████╗██████╗ ███████╗ █████╗ ██╗
+        ██║   ██║████╗  ██║██║██║   ██║██╔════╝██╔══██╗██╔════╝██╔══██╗██║
+        ██║   ██║██╔██╗ ██║██║██║   ██║█████╗  ██████╔╝███████╗███████║██║
+        ██║   ██║██║╚██╗██║██║╚██╗ ██╔╝██╔══╝  ██╔══██╗╚════██║██╔══██║██║
+        ╚██████╔╝██║ ╚████║██║ ╚████╔╝ ███████╗██║  ██║███████║██║  ██║███████╗
+         ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝
+
+       ██████╗  █████╗  ██████╗██╗  ██╗██████╗  ██████╗  ██████╗ ██████╗
+       ██╔══██╗██╔══██╗██╔════╝██║ ██╔╝██╔══██╗██╔═══██╗██╔═══██╗██╔══██╗
+       ██████╔╝███████║██║     █████╔╝ ██║  ██║██║   ██║██║   ██║██████╔╝
+       ██╔══██╗██╔══██║██║     ██╔═██╗ ██║  ██║██║   ██║██║   ██║██╔══██╗
+       ██████╔╝██║  ██║╚██████╗██║  ██╗██████╔╝╚██████╔╝╚██████╔╝██║  ██║
+       ╚═════╝ ╚═╝  ╚═╝ ╚═════╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚═════╝ ╚═╝  ╚═╝
+
+                              [ END OF BRIEFING ]
+
+                 >> "53 reasons why your firewall is useless" <<
+
+═══════════════════════════════════════════════════════════════════════════════════

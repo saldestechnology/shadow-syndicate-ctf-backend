@@ -1,0 +1,268 @@
+
+                     ╔═══════════════════════════════════════════════════════════╗
+                     ║                                                           ║
+                     ║     ███████╗██╗  ██╗ █████╗ ██████╗  ██████╗ ██╗    ██╗   ║
+                     ║     ██╔════╝██║  ██║██╔══██╗██╔══██╗██╔═══██╗██║    ██║   ║
+                     ║     ███████╗███████║███████║██║  ██║██║   ██║██║ █╗ ██║   ║
+                     ║     ╚════██║██╔══██║██╔══██║██║  ██║██║   ██║██║███╗██║   ║
+                     ║     ███████║██║  ██║██║  ██║██████╔╝╚██████╔╝╚███╔███╔╝   ║
+                     ║     ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚══╝╚══╝    ║
+                     ║                                                           ║
+                     ║      ███████╗██╗   ██╗███╗   ██╗██████╗ ██╗ ██████╗       ║
+                     ║      ██╔════╝╚██╗ ██╔╝████╗  ██║██╔══██╗██║██╔════╝       ║
+                     ║      ███████╗ ╚████╔╝ ██╔██╗ ██║██║  ██║██║██║            ║
+                     ║      ╚════██║  ╚██╔╝  ██║╚██╗██║██║  ██║██║██║            ║
+                     ║      ███████║   ██║   ██║ ╚████║██████╔╝██║╚██████╗       ║
+                     ║      ╚══════╝   ╚═╝   ╚═╝  ╚═══╝╚═════╝ ╚═╝ ╚═════╝       ║
+                     ║                                                           ║
+                     ╚═══════════════════════════════════════════════════════════╝
+
+           ┌─────────────────────────────────────────────────────────────────────┐
+           │     O P E R A T I O N :  D A R K N E T   T A K E D O W N            │
+           │                                                                     │
+           │            [ C L A S S I F I E D   B R I E F I N G ]                │
+           │                                                                     │
+           │                    >>> TEAM BRAVO <<<                               │
+           │                    "THE DEAD DROP"                                  │
+           │                                                                     │
+           │              CLEARANCE LEVEL: EYES ONLY                             │
+           └─────────────────────────────────────────────────────────────────────┘
+
+                              >> CYBER CRIME TASK FORCE <<
+                                   JOINT OPERATIONS
+                                    January 2025
+
+═══════════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════════
+
+    0x00 ................................................... Prologue
+    0x01 ................................................... Mission Briefing
+    0x02 ................................................... Intel Package
+    0x03 ................................................... Field Notes
+    0x04 ................................................... The Challenge
+    0x05 ................................................... Flag Submission
+    0x06 ................................................... Greetz
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x00] PROLOGUE
+═══════════════════════════════════════════════════════════════════════════════════
+
+    "Data doesn't disappear. It just changes hands."
+                                            - The Smuggler (intercepted transmission)
+
+The NexGen breach wasn't smash-and-grab. It was surgical. Professional.
+
+47 million dollars worth of AI research didn't walk out the front door - it
+was exfiltrated byte by byte through a network of dead drops. FTP servers
+scattered across three continents, each one a waypoint in an elaborate
+smuggling operation.
+
+The task force has been tracking these transfers for months. Shell companies.
+Bulletproof hosting. Rotating credentials. Always one step ahead.
+
+Until last week.
+
+A compromised VPS in Singapore gave us a golden ticket: captured FTP traffic
+showing the entire exfiltration pipeline. Logins. Transfers. Filenames.
+Everything.
+
+Someone in the Shadow Syndicate specializes in moving stolen data. They call
+them "The Smuggler." Their operational security was flawless.
+
+Almost.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x01] MISSION BRIEFING
+═══════════════════════════════════════════════════════════════════════════════════
+
+TARGET DESIGNATION: "The Smuggler"
+REAL NAME: Unknown (suspected East Asian origin based on operational hours)
+ROLE: Data exfiltration and asset movement
+
+The Smuggler handles all stolen data for the Shadow Syndicate. They operate
+a network of FTP dead drops - temporary servers where stolen files are
+uploaded, then retrieved by buyers or moved to permanent storage.
+
+Your captured FTP traffic shows an active exfiltration session. Within this
+capture, you'll find:
+
+    [*] FTP authentication credentials
+    [*] Directory listings showing stolen file inventory
+    [*] File transfer commands revealing what was taken
+    [*] Clues connecting The Smuggler to other syndicate operations
+
+OBJECTIVE:
+    1. Analyze the captured FTP traffic
+    2. Extract login credentials from the authentication sequence
+    3. Access the live FTP server (Docker)
+    4. Locate and retrieve the hidden intelligence file
+    5. Identify The Smuggler
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x02] INTEL PACKAGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+YOUR EVIDENCE FILES:
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│  ftp-exfil.pcap        - Captured FTP session from Singapore relay             │
+│                          Contains: auth sequence, directory listings,          │
+│                          file transfer records                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+
+WHAT TO LOOK FOR:
+
+FTP is chatty. Very chatty. The protocol broadcasts credentials in cleartext
+and logs every command. In your capture, pay attention to:
+
+    USER / PASS commands     - Credentials sent in the clear
+    PWD / CWD commands       - Directory navigation
+    LIST / NLST responses    - File and folder names
+    RETR / STOR commands     - Files downloaded/uploaded
+
+OPERATIONAL CONTEXT:
+
+From intercepted emails (another team is analyzing these), we know:
+
+    - The Coordinator instructed The Smuggler to "package the goods"
+    - The Smuggler organizes files systematically - some visible, some not
+    - Criminals often hide their most sensitive data in non-obvious locations
+    - Recent transfers include files from the NexGen breach
+
+Explore the server's directory structure carefully. Not everything is
+visible at first glance - you'll need to think like a smuggler hiding
+their most valuable cargo.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x03] FIELD NOTES - FTP ANALYSIS
+═══════════════════════════════════════════════════════════════════════════════════
+
+WIRESHARK QUICK REFERENCE:
+
+    Display filter for FTP:
+    ┌────────────────────────────────────────┐
+    │  ftp                                   │
+    └────────────────────────────────────────┘
+
+    Show only FTP commands (not data transfer):
+    ┌────────────────────────────────────────┐
+    │  ftp.request.command                   │
+    └────────────────────────────────────────┘
+
+    Show only authentication:
+    ┌────────────────────────────────────────┐
+    │  ftp.request.command == "USER" ||      │
+    │  ftp.request.command == "PASS"         │
+    └────────────────────────────────────────┘
+
+FTP AUTHENTICATION - HOW IT WORKS:
+
+    Client: USER smuggler
+    Server: 331 User name okay, need password
+    Client: PASS secretpassword
+    Server: 230 User logged in, proceed
+
+Unlike SMTP, FTP credentials are NOT Base64 encoded - they're completely
+plaintext. Yes, really. This protocol was designed in 1971.
+
+FTP ACTIVE VS PASSIVE MODE:
+
+FTP uses two connections:
+    - Control connection (port 21) - commands
+    - Data connection (varies) - actual file transfers
+
+In passive mode (common), the server opens a high port for data.
+Look for PASV commands and the resulting data transfers.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x04] THE CHALLENGE
+═══════════════════════════════════════════════════════════════════════════════════
+
+Once you've extracted the credentials from the PCAP, it's time to go live.
+
+A replica of the syndicate's FTP dead drop is running in Docker:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  Host: localhost                                                        │
+    │  Port: 2121 (FTP)                                                       │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+YOUR MISSION:
+
+    1. Connect to the FTP server using the extracted credentials
+    2. Navigate to the hidden directory
+    3. Download the intelligence file
+    4. The file contains:
+       - Your FLAG (password fragment)
+       - Intel on The Smuggler's true identity
+
+CONNECTING TO FTP:
+
+    Using command-line FTP:
+    ┌────────────────────────────────────────┐
+    │  ftp localhost 2121                    │
+    │  Name: <username from pcap>            │
+    │  Password: <password from pcap>        │
+    │  ftp> ls -la                           │
+    │  ftp> cd .hidden                       │
+    │  ftp> get intel.txt                    │
+    └────────────────────────────────────────┘
+
+    Or use lftp for a better experience:
+    ┌────────────────────────────────────────┐
+    │  lftp -u <user>,<pass> localhost:2121  │
+    └────────────────────────────────────────┘
+
+HEADS UP: The server has multiple directories. The decoy folders contain
+fake files. The real intel is hidden. Use what you learned from the PCAP
+to know exactly where to look.
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x05] FLAG SUBMISSION
+═══════════════════════════════════════════════════════════════════════════════════
+
+When you find the flag, you'll receive:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │  FLAG FORMAT: SHADOW{XXXXX}                                             │
+    │                                                                         │
+    │  This is PASSWORD FRAGMENT #2 of 5                                      │
+    │  All five teams must combine their fragments to unlock the final flag   │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+You will also discover intelligence about The Smuggler's real identity.
+Record this - you'll need it for the final debrief.
+
+DOCUMENT YOUR FINDINGS:
+    [ ] Password fragment: _______________
+    [ ] The Smuggler's real name: _______________
+    [ ] Evidence of what was stolen: _______________
+    [ ] References to other syndicate members: _______________
+
+═══════════════════════════════════════════════════════════════════════════════════
+[0x06] GREETZ
+═══════════════════════════════════════════════════════════════════════════════════
+
+     Sh0utz g0 0ut t0:
+
+        The sysadmins who still run anonymous FTP in production
+        Mirror operators keeping warez culture alive
+        Everyone who learned networking from downloading l1nux is0s
+
+     "Information wants to be free, but it also wants to be expensive."
+                                                    - Stewart Brand
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+         ███████╗████████╗ █████╗ ██╗   ██╗    ███████╗██████╗  ██████╗ ███████╗████████╗██╗   ██╗
+         ██╔════╝╚══██╔══╝██╔══██╗╚██╗ ██╔╝    ██╔════╝██╔══██╗██╔═══██╗██╔════╝╚══██╔══╝╚██╗ ██╔╝
+         ███████╗   ██║   ███████║ ╚████╔╝     █████╗  ██████╔╝██║   ██║███████╗   ██║    ╚████╔╝
+         ╚════██║   ██║   ██╔══██║  ╚██╔╝      ██╔══╝  ██╔══██╗██║   ██║╚════██║   ██║     ╚██╔╝
+         ███████║   ██║   ██║  ██║   ██║       ██║     ██║  ██║╚██████╔╝███████║   ██║      ██║
+         ╚══════╝   ╚═╝   ╚═╝  ╚═╝   ╚═╝       ╚═╝     ╚═╝  ╚═╝ ╚═════╝ ╚══════╝   ╚═╝      ╚═╝
+
+                              [ END OF BRIEFING ]
+
+                 >> "FTP: where passwords go to die since 1971" <<
+
+═══════════════════════════════════════════════════════════════════════════════════
